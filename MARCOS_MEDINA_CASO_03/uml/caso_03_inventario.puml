@@ -1,0 +1,33 @@
+@startuml
+title Caso 03 - Inventario Tienda Escolar
+
+class Producto {
+    - _codigo: str
+    - _nombre: str
+    - _precio: float
+    - _stock: int
+    --
+    + __init__(codigo, nombre, precio, stock)
+    + codigo: str
+    + nombre: str
+    + precio: float
+    + stock: int
+    + hay_stock(cantidad): bool
+    + modificar_stock(cantidad): bool
+    + __str__(): str
+}
+
+class Inventario {
+    - _productos: list
+    --
+    + __init__()
+    + agregar_producto(producto)
+    + buscar_producto(codigo): Producto
+    + actualizar_stock(codigo, cantidad): bool
+    + consultar_stock(codigo): int
+    + __str__(): str
+}
+
+Inventario "1" o-- "0..*" Producto
+
+@enduml
